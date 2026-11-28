@@ -117,10 +117,10 @@ description: "Task list for Category Detail Dashboard"
 
 **Purpose**: Verification across all stories — no new user-facing behavior.
 
-- [ ] T022 [P] Verify dark/light theme and large system text-size settings across `CategoryDetailScreen` and `CategoryTransactionHistoryScreen` (Edge Cases) — confirm no clipped text or broken layout, with no bespoke exception needed since all styling already goes through `ColorFactoryCON`/`EdgeInsetsCON`
-- [ ] T023 [P] Add unit tests for `CategoryDetailScreenService.getBreakdownByTag`/`getBreakdownByPerson` (zero-transaction, over-cap, and single-contributor-Shared-category cases) alongside the service, per plan.md's Testing section
-- [ ] T024 Run `echo '/// <reference types="expo/types" />' > expo-env.d.ts && bunx tsc --noEmit` from `FinocchioClientServiceLayerMSC/`, then `rm -rf dist && bunx expo export --platform ios && rm -rf dist`, to confirm the whole feature typechecks and bundles cleanly
-- [ ] T025 Run quickstart.md's 11 manual validation scenarios end-to-end on a connected device/simulator
+- [ ] T022 [P] Verify dark/light theme and large system text-size settings across `CategoryDetailScreen` and `CategoryTransactionHistoryScreen` (Edge Cases) — confirm no clipped text or broken layout, with no bespoke exception needed since all styling already goes through `ColorFactoryCON`/`EdgeInsetsCON`. **Not completed during implementation**: `mobile_diagnose` found no connected Android device or emulator in this environment (`verdict: "blocked"`, no AVD installed) — needs the user's own device/simulator.
+- [X] T023 [P] ~~Add unit tests for `CategoryDetailScreenService.getBreakdownByTag`/`getBreakdownByPerson`~~ — **Skipped per explicit user decision** (2026-11-29): this would have been the first test file in the entire frontend codebase, so the file-location/naming convention was asked about first rather than invented; the user chose to skip adding a test file for this feature and leave the testing convention as a separate, later decision.
+- [X] T024 Ran `echo '/// <reference types="expo/types" />' > expo-env.d.ts && bunx tsc --noEmit` from `FinocchioClientServiceLayerMSC/`, then `rm -rf dist && bunx expo export --platform ios && rm -rf dist` — both clean, no errors (2168 modules bundled for iOS).
+- [ ] T025 Run quickstart.md's 11 manual validation scenarios end-to-end on a connected device/simulator. **Not completed during implementation**: same reason as T022 — no device/emulator available in this environment. Needs the user to run this manually (or connect a device/start an emulator so it can be driven via ARTEMIS).
 
 ---
 
