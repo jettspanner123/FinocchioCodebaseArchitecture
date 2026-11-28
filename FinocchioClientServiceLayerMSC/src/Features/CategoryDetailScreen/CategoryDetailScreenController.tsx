@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import AccentActionButtonSharedComponent from "@/Components/Shared/AccentActionButtonSharedComponent";
 import BottomSheetHeaderSharedComponent from "@/Components/Shared/BottomSheetHeaderSharedComponent";
 import BottomSheetSharedComponent from "@/Components/Shared/BottomSheetSharedComponent";
 import SectionHeaderSharedComponent from "@/Components/Shared/SectionHeaderSharedComponent";
@@ -11,6 +12,7 @@ import TransactionCardSharedComponent from "@/Components/Shared/TransactionCardS
 import ApplicationRouteCON from "@/Constants/ApplicationRouteCON";
 import ColorFactoryCON from "@/Constants/ColorFactoryCON";
 import EdgeInsetsCON from "@/Constants/EdgeInsetsCON";
+import CategoryDetailScreenAddTransactionSheetStaticComponent from "@/Features/CategoryDetailScreen/Components/static/CategoryDetailScreenAddTransactionSheetStaticComponent";
 import CategoryDetailScreenBudgetStatusStaticComponent from "@/Features/CategoryDetailScreen/Components/static/CategoryDetailScreenBudgetStatusStaticComponent";
 import CategoryDetailScreenChartSectionStaticComponent from "@/Features/CategoryDetailScreen/Components/static/CategoryDetailScreenChartSectionStaticComponent";
 import CategoryDetailScreenTransactionDetailSheetStaticComponent from "@/Features/CategoryDetailScreen/Components/static/CategoryDetailScreenTransactionDetailSheetStaticComponent";
@@ -19,6 +21,7 @@ import { CategoryDetailScreenChartModeEnum } from "@/Features/CategoryDetailScre
 import CategoryDetailScreenService from "@/Features/CategoryDetailScreen/Services/CategoryDetailScreenService";
 import DashboardScreenService from "@/Features/DashboardScreen/Services/DashboardScreenService";
 import useThemeReactivityHook from "@/Hooks/useThemeReactivityHook";
+import type { TransactionTagEnum } from "@/Types/TransactionTagType";
 import type { TransactionModel } from "@/Types/TransactionType";
 
 const RECENT_TRANSACTIONS_LIMIT = 5;
@@ -38,6 +41,7 @@ export default function CategoryDetailScreenController(): React.JSX.Element {
     category ? CategoryDetailScreenService.current.getTransactionsForCategory(category.id) : [],
   );
   const [selectedTransaction, setSelectedTransaction] = useState<TransactionModel | null>(null);
+  const [isAddTransactionSheetOpen, setIsAddTransactionSheetOpen] = useState(false);
 
   if (!category) {
     return <View className="flex-1" style={{ backgroundColor: ColorFactoryCON.BACKGROUND }} />;
@@ -45,9 +49,24 @@ export default function CategoryDetailScreenController(): React.JSX.Element {
 
   const style = DashboardScreenService.current.resolveCategoryStyle(category);
   const recentTransactions = transactions.slice(0, RECENT_TRANSACTIONS_LIMIT);
+  const totalSpent = transactions.reduce((sum, transaction) => sum + transaction.amount, 0);
   const selectedTransactionMemberName = selectedTransaction
     ? category.members?.find((member) => member.id === selectedTransaction.memberId)?.name
     : undefined;
+
+  const handleAddTransaction = (payload: { amount: number; note: string; tag: TransactionTagEnum }): void => {
+    const newTransaction: TransactionModel = {
+      id: `transaction-${Date.now()}`,
+      categoryId: category.id,
+      amount: payload.amount,
+      note: payload.note,
+      date: new Date().toISOString(),
+      tag: payload.tag,
+    };
+    CategoryDetailScreenService.current.addTransaction(category.id, newTransaction);
+    setTransactions((current) => [newTransaction, ...current]);
+    setIsAddTransactionSheetOpen(false);
+  };
 
   return (
     <View
@@ -78,7 +97,7 @@ export default function CategoryDetailScreenController(): React.JSX.Element {
         contentContainerStyle={{ paddingBottom: insets.bottom + EdgeInsetsCON.XXL }}
         showsVerticalScrollIndicator={false}
       >
-        <CategoryDetailScreenBudgetStatusStaticComponent category={category} />
+        <CategoryDetailScreenBudgetStatusStaticComponent category={category} spentAmount={totalSpent} />
         <CategoryDetailScreenChartSectionStaticComponent
           category={category}
           chartMode={chartMode}
@@ -128,6 +147,36 @@ export default function CategoryDetailScreenController(): React.JSX.Element {
           )}
         </View>
       </ScrollView>
+
+      <View style={{ padding: EdgeInsetsCON.LG, paddingBottom: insets.bottom + EdgeInsetsCON.LG }}>
+        <AccentActionButtonSharedComponent
+          label={CategoryDetailScreenCON.ADD_TRANSACTION_BUTTON_LABEL}
+          iconName="add"
+          backgroundColor={style.iconBackgroundColor}
+          onPress={() => setIsAddTransactionSheetOpen(true)}
+          width="full"
+        />
+      </View>
+
+      <BottomSheetSharedComponent
+        visible={isAddTransactionSheetOpen}
+        onClose={() => setIsAddTransactionSheetOpen(false)}
+        header={
+          <BottomSheetHeaderSharedComponent
+            title={CategoryDetailScreenCON.ADD_TRANSACTION_SHEET_TITLE}
+            leadingIconName="close"
+            leadingAccessibilityLabel="Close"
+            onLeadingPress={() => setIsAddTransactionSheetOpen(false)}
+          />
+        }
+      >
+        {isAddTransactionSheetOpen ? (
+          <CategoryDetailScreenAddTransactionSheetStaticComponent
+            accentColor={style.iconBackgroundColor}
+            onSubmit={handleAddTransaction}
+          />
+        ) : null}
+      </BottomSheetSharedComponent>
 
       <BottomSheetSharedComponent
         visible={selectedTransaction !== null}

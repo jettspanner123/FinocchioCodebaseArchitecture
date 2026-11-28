@@ -8,6 +8,11 @@ import DashboardScreenService from "@/Features/DashboardScreen/Services/Dashboar
 
 interface CategoryDetailScreenBudgetStatusStaticComponentProps {
   category: DashboardCategoryModel;
+  // Overrides category.spentAmount -- lets the controller reflect a newly
+  // added (mock, in-memory) transaction immediately (FR-014) without this
+  // component needing to know about Transactions itself. Defaults to the
+  // category's own static mock figure when omitted.
+  spentAmount?: number;
 }
 
 // Budget cap/used/remaining (FR-007) -- reuses DashboardScreenService's
@@ -16,16 +21,17 @@ interface CategoryDetailScreenBudgetStatusStaticComponentProps {
 // construction (research.md #7), and surfaces periodLabel per FR-018.
 export default function CategoryDetailScreenBudgetStatusStaticComponent({
   category,
+  spentAmount = category.spentAmount,
 }: CategoryDetailScreenBudgetStatusStaticComponentProps): React.JSX.Element {
   const style = DashboardScreenService.current.resolveCategoryStyle(category);
-  const progress = DashboardScreenService.current.calculateProgress(category.spentAmount, category.budgetCap);
-  const barColor = DashboardScreenService.current.resolveProgressBarColor(category.spentAmount, category.budgetCap);
+  const progress = DashboardScreenService.current.calculateProgress(spentAmount, category.budgetCap);
+  const barColor = DashboardScreenService.current.resolveProgressBarColor(spentAmount, category.budgetCap);
 
   return (
     <View style={{ paddingHorizontal: EdgeInsetsCON.LG, paddingTop: EdgeInsetsCON.LG }}>
       <View className="flex-row items-end justify-between" style={{ marginBottom: EdgeInsetsCON.XS }}>
         <Text style={{ color: style.textColor, fontWeight: "700", fontSize: 32 }}>
-          {DashboardScreenService.current.formatCurrency(category.spentAmount)}
+          {DashboardScreenService.current.formatCurrency(spentAmount)}
         </Text>
         <Text style={{ color: style.textColor, opacity: 0.7, fontSize: 14 }}>
           of {DashboardScreenService.current.formatCurrency(category.budgetCap)}

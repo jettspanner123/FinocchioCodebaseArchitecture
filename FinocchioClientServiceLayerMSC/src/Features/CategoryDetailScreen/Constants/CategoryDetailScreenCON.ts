@@ -8,8 +8,12 @@ export default class CategoryDetailScreenCON {
 
   public static readonly ADD_TRANSACTION_BUTTON_LABEL: string = "Add Transaction";
   public static readonly ADD_TRANSACTION_SHEET_TITLE: string = "Add Transaction";
+  public static readonly ADD_TRANSACTION_CURRENCY_SYMBOL: string = "₹";
   public static readonly ADD_TRANSACTION_AMOUNT_PLACEHOLDER: string = "0.00";
   public static readonly ADD_TRANSACTION_AMOUNT_REQUIRED_ERROR: string = "Enter a valid amount";
+  // Matches CreateCategoryScreenCON.VALIDATION_ERROR_RED -- same shared
+  // invalid-field convention, see research.md #4.
+  public static readonly ADD_TRANSACTION_VALIDATION_ERROR_COLOR: string = "#DC2626";
   public static readonly ADD_TRANSACTION_NOTE_PLACEHOLDER: string = "Add a note";
   public static readonly ADD_TRANSACTION_SUBMIT_LABEL: string = "Add Transaction";
 
