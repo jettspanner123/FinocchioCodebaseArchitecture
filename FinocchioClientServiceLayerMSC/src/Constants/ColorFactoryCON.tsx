@@ -88,4 +88,52 @@ export default class ColorFactoryCON {
   public static get CARD_FOOD_TEXT(): string {
     return useApplicationBaselineColorStateStore.getState().colors.CARD_FOOD_TEXT;
   }
+
+  public static get TAG_HOME(): string {
+    return useApplicationBaselineColorStateStore.getState().colors.TAG_HOME;
+  }
+
+  public static get TAG_HOME_TEXT(): string {
+    return useApplicationBaselineColorStateStore.getState().colors.TAG_HOME_TEXT;
+  }
+
+  public static get TAG_FOOD(): string {
+    return useApplicationBaselineColorStateStore.getState().colors.TAG_FOOD;
+  }
+
+  public static get TAG_FOOD_TEXT(): string {
+    return useApplicationBaselineColorStateStore.getState().colors.TAG_FOOD_TEXT;
+  }
+
+  public static get TAG_OUTING(): string {
+    return useApplicationBaselineColorStateStore.getState().colors.TAG_OUTING;
+  }
+
+  public static get TAG_OUTING_TEXT(): string {
+    return useApplicationBaselineColorStateStore.getState().colors.TAG_OUTING_TEXT;
+  }
+
+  public static get TAG_TRANSPORT(): string {
+    return useApplicationBaselineColorStateStore.getState().colors.TAG_TRANSPORT;
+  }
+
+  public static get TAG_TRANSPORT_TEXT(): string {
+    return useApplicationBaselineColorStateStore.getState().colors.TAG_TRANSPORT_TEXT;
+  }
+
+  public static get TAG_ENTERTAINMENT(): string {
+    return useApplicationBaselineColorStateStore.getState().colors.TAG_ENTERTAINMENT;
+  }
+
+  public static get TAG_ENTERTAINMENT_TEXT(): string {
+    return useApplicationBaselineColorStateStore.getState().colors.TAG_ENTERTAINMENT_TEXT;
+  }
+
+  public static get TAG_OTHER(): string {
+    return useApplicationBaselineColorStateStore.getState().colors.TAG_OTHER;
+  }
+
+  public static get TAG_OTHER_TEXT(): string {
+    return useApplicationBaselineColorStateStore.getState().colors.TAG_OTHER_TEXT;
+  }
 }

@@ -52,6 +52,21 @@ export interface ApplicationColorPaletteType {
   CARD_ENTERTAINMENT_TEXT: string;
   CARD_FOOD: string;
   CARD_FOOD_TEXT: string;
+  // Transaction Tag chart colors (CategoryDetailScreen's breakdown chart) --
+  // identity colors like CARD_*, identical across both palettes, not
+  // theme-dependent surface colors.
+  TAG_HOME: string;
+  TAG_HOME_TEXT: string;
+  TAG_FOOD: string;
+  TAG_FOOD_TEXT: string;
+  TAG_OUTING: string;
+  TAG_OUTING_TEXT: string;
+  TAG_TRANSPORT: string;
+  TAG_TRANSPORT_TEXT: string;
+  TAG_ENTERTAINMENT: string;
+  TAG_ENTERTAINMENT_TEXT: string;
+  TAG_OTHER: string;
+  TAG_OTHER_TEXT: string;
 }
 
 // The user's explicit choice (persisted) vs. what's actually rendered right

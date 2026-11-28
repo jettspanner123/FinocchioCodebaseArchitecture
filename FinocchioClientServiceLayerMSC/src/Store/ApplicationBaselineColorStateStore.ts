@@ -52,6 +52,20 @@ const LIGHT_PALETTE: ApplicationColorPaletteType = {
   CARD_ENTERTAINMENT_TEXT: "#1C1C28",
   CARD_FOOD: "#C5CDF0",
   CARD_FOOD_TEXT: "#1C1C28",
+  // Transaction Tag chart colors -- same "identity color, not theme-dependent"
+  // treatment as CARD_* above.
+  TAG_HOME: "#B8E0D2",
+  TAG_HOME_TEXT: "#1C1C28",
+  TAG_FOOD: "#FFD6A5",
+  TAG_FOOD_TEXT: "#1C1C28",
+  TAG_OUTING: "#FFADAD",
+  TAG_OUTING_TEXT: "#1C1C28",
+  TAG_TRANSPORT: "#A0C4FF",
+  TAG_TRANSPORT_TEXT: "#1C1C28",
+  TAG_ENTERTAINMENT: "#BDB2FF",
+  TAG_ENTERTAINMENT_TEXT: "#1C1C28",
+  TAG_OTHER: "#D3D3D8",
+  TAG_OTHER_TEXT: "#1C1C28",
 };
 
 const DARK_PALETTE: ApplicationColorPaletteType = {

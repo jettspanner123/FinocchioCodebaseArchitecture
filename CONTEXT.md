@@ -10,6 +10,10 @@ Finocchio is a budget-tracking app with AI-assisted features. This document is t
 A single record of money spent, manually entered by a user, belonging to exactly one Category.
 _Avoid_: Expense, entry, record
 
+**Transaction Tag**:
+A small, pre-made, cross-category label describing what kind of spending a Transaction represents (e.g., Home, Food, Outing, Transport, Entertainment, Other), eventually assigned automatically by an AI reading the Transaction's note (see Auto-Categorization, a related but separate AI feature that suggests a Category instead). Independent of Category — a Transaction Tag is not a subdivision of a specific Category, and despite the shared word, it is a distinct concept from Category's own "_Avoid_: Tag" note below (that note is about not using "Tag" as a loose synonym for Category; Transaction Tag is its own, different thing). "Other" is the defined fallback when no other Tag clearly fits.
+_Avoid_: Category (not interchangeable — see above), label (too generic)
+
 **Category**:
 A user-defined label for grouping Transactions (e.g., "Groceries", "Travel"). Every Category is either Personal or Shared.
 _Avoid_: Tag, bucket
