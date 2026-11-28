@@ -1,18 +1,27 @@
 import { Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
 import React, { useState } from "react";
-import { ScrollView, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import BottomSheetHeaderSharedComponent from "@/Components/Shared/BottomSheetHeaderSharedComponent";
+import BottomSheetSharedComponent from "@/Components/Shared/BottomSheetSharedComponent";
+import SectionHeaderSharedComponent from "@/Components/Shared/SectionHeaderSharedComponent";
+import TransactionCardSharedComponent from "@/Components/Shared/TransactionCardSharedComponent";
+import ApplicationRouteCON from "@/Constants/ApplicationRouteCON";
 import ColorFactoryCON from "@/Constants/ColorFactoryCON";
 import EdgeInsetsCON from "@/Constants/EdgeInsetsCON";
 import CategoryDetailScreenBudgetStatusStaticComponent from "@/Features/CategoryDetailScreen/Components/static/CategoryDetailScreenBudgetStatusStaticComponent";
 import CategoryDetailScreenChartSectionStaticComponent from "@/Features/CategoryDetailScreen/Components/static/CategoryDetailScreenChartSectionStaticComponent";
+import CategoryDetailScreenTransactionDetailSheetStaticComponent from "@/Features/CategoryDetailScreen/Components/static/CategoryDetailScreenTransactionDetailSheetStaticComponent";
 import CategoryDetailScreenCON from "@/Features/CategoryDetailScreen/Constants/CategoryDetailScreenCON";
 import { CategoryDetailScreenChartModeEnum } from "@/Features/CategoryDetailScreen/Models/CategoryDetailScreenModel";
+import CategoryDetailScreenService from "@/Features/CategoryDetailScreen/Services/CategoryDetailScreenService";
 import DashboardScreenService from "@/Features/DashboardScreen/Services/DashboardScreenService";
 import useThemeReactivityHook from "@/Hooks/useThemeReactivityHook";
+import type { TransactionModel } from "@/Types/TransactionType";
+
+const RECENT_TRANSACTIONS_LIMIT = 5;
 
 // The category is looked up here (not passed in full via route params) so
 // the screen always reflects this category's current data, not a snapshot
@@ -25,12 +34,20 @@ export default function CategoryDetailScreenController(): React.JSX.Element {
   const category = categoryId ? DashboardScreenService.current.getCategoryById(categoryId) : undefined;
 
   const [chartMode, setChartMode] = useState(CategoryDetailScreenChartModeEnum.TAG);
+  const [transactions, setTransactions] = useState<TransactionModel[]>(() =>
+    category ? CategoryDetailScreenService.current.getTransactionsForCategory(category.id) : [],
+  );
+  const [selectedTransaction, setSelectedTransaction] = useState<TransactionModel | null>(null);
 
   if (!category) {
     return <View className="flex-1" style={{ backgroundColor: ColorFactoryCON.BACKGROUND }} />;
   }
 
   const style = DashboardScreenService.current.resolveCategoryStyle(category);
+  const recentTransactions = transactions.slice(0, RECENT_TRANSACTIONS_LIMIT);
+  const selectedTransactionMemberName = selectedTransaction
+    ? category.members?.find((member) => member.id === selectedTransaction.memberId)?.name
+    : undefined;
 
   return (
     <View
@@ -67,7 +84,70 @@ export default function CategoryDetailScreenController(): React.JSX.Element {
           chartMode={chartMode}
           onChangeChartMode={setChartMode}
         />
+
+        <View style={{ paddingHorizontal: EdgeInsetsCON.LG, paddingTop: EdgeInsetsCON.XL, gap: EdgeInsetsCON.MD }}>
+          <SectionHeaderSharedComponent
+            title={CategoryDetailScreenCON.TRANSACTIONS_SECTION_TITLE}
+            trailingLabel={CategoryDetailScreenCON.TRANSACTIONS_SECTION_SEE_ALL_LABEL}
+            onTrailingPress={() =>
+              router.push({
+                pathname: ApplicationRouteCON.CATEGORY_TRANSACTION_HISTORY_SCREEN_ROUTE,
+                params: { categoryId: category.id },
+              })
+            }
+          />
+
+          {recentTransactions.length === 0 ? (
+            <View style={{ alignItems: "center", paddingVertical: EdgeInsetsCON.XL }}>
+              <Ionicons name="receipt-outline" size={28} color={ColorFactoryCON.SUBTLE_TEXT} />
+              <Text style={{ marginTop: EdgeInsetsCON.SM, color: ColorFactoryCON.INK, fontSize: 15, fontWeight: "600" }}>
+                {CategoryDetailScreenCON.TRANSACTIONS_EMPTY_TITLE}
+              </Text>
+              <Text
+                style={{
+                  marginTop: EdgeInsetsCON.XS,
+                  color: ColorFactoryCON.SUBTLE_TEXT,
+                  fontSize: 13,
+                  textAlign: "center",
+                }}
+              >
+                {CategoryDetailScreenCON.TRANSACTIONS_EMPTY_DESCRIPTION}
+              </Text>
+            </View>
+          ) : (
+            <View style={{ gap: EdgeInsetsCON.SM }}>
+              {recentTransactions.map((transaction) => (
+                <TransactionCardSharedComponent
+                  key={transaction.id}
+                  transaction={transaction}
+                  accentColor={style.iconBackgroundColor}
+                  onPress={() => setSelectedTransaction(transaction)}
+                />
+              ))}
+            </View>
+          )}
+        </View>
       </ScrollView>
+
+      <BottomSheetSharedComponent
+        visible={selectedTransaction !== null}
+        onClose={() => setSelectedTransaction(null)}
+        header={
+          <BottomSheetHeaderSharedComponent
+            title={CategoryDetailScreenCON.TRANSACTION_DETAIL_SHEET_TITLE}
+            leadingIconName="close"
+            leadingAccessibilityLabel="Close"
+            onLeadingPress={() => setSelectedTransaction(null)}
+          />
+        }
+      >
+        {selectedTransaction ? (
+          <CategoryDetailScreenTransactionDetailSheetStaticComponent
+            transaction={selectedTransaction}
+            memberName={selectedTransactionMemberName}
+          />
+        ) : null}
+      </BottomSheetSharedComponent>
     </View>
   );
 }
