@@ -18,7 +18,13 @@ export interface BottomSheetHeaderTrailingActionModel {
 
 interface BottomSheetHeaderSharedComponentProps {
   title: string;
+  // Overrides for a header placed over a non-SURFACE background (e.g.
+  // CategoryDetailScreenController's category-colored page background) --
+  // default to the existing INK-based look, so every other call site is
+  // unaffected.
+  titleColor?: string;
   leadingIconName?: keyof typeof Ionicons.glyphMap;
+  leadingIconColor?: string;
   onLeadingPress?: () => void;
   leadingAccessibilityLabel?: string;
   trailingActions?: BottomSheetHeaderTrailingActionModel[];
@@ -40,7 +46,9 @@ const ACTION_BUTTON_SIZE = 50;
 
 export default function BottomSheetHeaderSharedComponent({
   title,
+  titleColor = ColorFactoryCON.INK,
   leadingIconName,
+  leadingIconColor,
   onLeadingPress,
   leadingAccessibilityLabel,
   trailingActions = [],
@@ -51,6 +59,7 @@ export default function BottomSheetHeaderSharedComponent({
         {leadingIconName ? (
           <SecondaryActionButtonSharedComponent
             iconName={leadingIconName}
+            iconColor={leadingIconColor}
             onPress={onLeadingPress}
             height={ACTION_BUTTON_SIZE}
             accessibilityLabel={leadingAccessibilityLabel}
@@ -62,7 +71,7 @@ export default function BottomSheetHeaderSharedComponent({
       <View style={{ flex: 1 }}>
         <Text
           numberOfLines={1}
-          style={{ textAlign: "center", fontSize: 18, fontWeight: "700", color: ColorFactoryCON.INK }}
+          style={{ textAlign: "center", fontSize: 18, fontWeight: "700", color: titleColor }}
         >
           {title}
         </Text>
