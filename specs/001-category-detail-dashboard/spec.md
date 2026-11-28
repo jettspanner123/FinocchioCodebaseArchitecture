@@ -16,6 +16,11 @@ Three scope questions were raised while drafting this spec and resolved directly
 2. **Adding a transaction**: In scope. A full-width, prominently anchored primary action button (functioning as this page's floating action button, not a traditional small circular one) opens a bottom sheet to add a new transaction to this category.
 3. **Shared-category member breakdown**: In scope. Shared categories show a per-Member spend breakdown (amount and share of this category's total), highlighting who has spent the most — surfaced as the "By Person" segment of the same chart from Q1, not a separate section.
 
+### Session 2026-11-29
+
+- Q: When a user tries to submit the add-transaction bottom sheet without a valid amount (empty, zero, or non-numeric), what should happen? → A: Block submission; sheet stays open with inline validation feedback, reusing the app's existing shared invalid-field treatment (shake + red + haptic), until the amount is valid.
+- Q: Should tapping a transaction card do anything? → A: Yes — it opens a read-only detail bottom sheet showing the transaction's full info (amount, note, date, Tag, and Member if the category is Shared); no editing or deleting from this sheet in this pass.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - See this category's spending at a glance (Priority: P1)
@@ -52,6 +57,7 @@ Below the spending overview, the user sees this category's five most recent tran
 2. **Given** a category has 5 or fewer transactions, **When** its detail page loads, **Then** all of its transactions are shown and no "See All" affordance is required to see them all (though it may still appear for consistency).
 3. **Given** a category has zero transactions, **When** its detail page loads, **Then** the transactions section communicates there's nothing yet, rather than appearing broken or showing an empty blank area.
 4. **Given** the section header component is reused elsewhere in the app, **When** it's used here with a trailing action, **Then** it looks and behaves identically to its use elsewhere (same visual treatment, same interaction pattern) — this page does not fork its own one-off version.
+5. **Given** a category's detail page is open, **When** the user taps a transaction card, **Then** a read-only bottom sheet opens showing that transaction's full details (amount, note, date, Tag, and Member if the category is Shared), with no option to edit or delete it.
 
 ---
 
@@ -68,6 +74,7 @@ The user taps a prominent, full-width primary action button anchored on the page
 1. **Given** a user is on a category's detail page, **When** they tap the primary add-transaction button, **Then** a bottom sheet opens for entering a new transaction's details for this category.
 2. **Given** the add-transaction bottom sheet is open, **When** the user submits a valid entry, **Then** the sheet closes, the new transaction appears at the top of the recent-transactions section, and the budget-used amount and chart reflect it immediately.
 3. **Given** the add-transaction bottom sheet is open, **When** the user dismisses it without submitting, **Then** no transaction is added and the page is unchanged.
+4. **Given** the add-transaction bottom sheet is open, **When** the user attempts to submit with an empty, zero, or non-numeric amount, **Then** submission is blocked, the sheet stays open, and the invalid field shows the app's standard invalid-input feedback (shake, red highlight, haptic) until a valid amount is entered.
 
 ---
 
@@ -110,9 +117,10 @@ From the recent-transactions section, the user taps "See All" and is taken to a 
 - **FR-008**: The category detail page MUST present a transactions section showing, by default, only the 5 most recent transactions for this category, ordered newest-first.
 - **FR-009**: The transactions section MUST use a reusable section-header component that is shared across the application (not unique to this page), supporting at minimum: a header-only state, and a header-with-trailing-action state (e.g., a "See All" button) where the action can navigate to a new page.
 - **FR-010**: Each transaction MUST be presented as its own reusable transaction card component (not one-off markup per transaction), usable anywhere else in the app a transaction needs to be shown, and MUST display that transaction's assigned Tag.
+- **FR-010a**: Tapping a transaction card MUST open a read-only bottom sheet showing that transaction's full details (amount, note, date, Tag, and Member if the category is Shared); this sheet MUST NOT offer editing or deleting the transaction in this pass.
 - **FR-011**: The transactions section's trailing action ("See All") MUST navigate the user to a new page listing the complete transaction history for that specific category only.
 - **FR-012**: The category detail page MUST present a prominent, full-width primary action button (this page's floating action button) that opens a bottom sheet for adding a new transaction to this category.
-- **FR-013**: The add-transaction bottom sheet MUST capture, at minimum, an amount and a note for the new transaction, and MUST let the user assign it a Tag from the pre-made set (standing in for the AI auto-classification this frontend-only pass does not implement).
+- **FR-013**: The add-transaction bottom sheet MUST capture, at minimum, an amount and a note for the new transaction, and MUST let the user assign it a Tag from the pre-made set (standing in for the AI auto-classification this frontend-only pass does not implement). It MUST block submission when the amount is empty, zero, or non-numeric, keeping the sheet open and showing the app's standard invalid-field feedback (shake, red highlight, haptic) until corrected.
 - **FR-014**: Submitting the add-transaction sheet MUST update, on the same page without navigating away: the recent-transactions list, the budget-used/remaining figures, and the chart.
 - **FR-015**: All data shown on this page and the full transaction history page (category details, chart, budget figures, transactions, members) MUST be mock/sample data — no backend or live data source is involved in this feature, and no real AI classification is performed.
 - **FR-016**: The category detail page and the full transaction history page MUST visually match the rest of the application's established design language (color system, spacing, typography, card styling, light/dark theming) rather than introducing a new, one-off visual style.
@@ -149,3 +157,4 @@ From the recent-transactions section, the user taps "See All" and is taken to a 
 - The overflow ("3-dot menu") header action's actual menu contents are out of scope for this specification — its presence as a header affordance is in scope; what it offers once tapped is a separate, later decision.
 - This page is reached only from tapping a category card on the main dashboard; no other entry point (e.g., deep link, notification) is in scope for this pass.
 - Member Balance/Settlement (who owes whom) is explicitly out of scope for the "By Person" breakdown — that view shows spend contribution only, not debt.
+- Editing or deleting an existing transaction is out of scope for this pass — the transaction-card tap target (FR-010a) is read-only detail only.
