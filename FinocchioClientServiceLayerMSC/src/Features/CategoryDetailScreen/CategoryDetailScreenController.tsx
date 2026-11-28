@@ -9,13 +9,13 @@ import BottomSheetHeaderSharedComponent from "@/Components/Shared/BottomSheetHea
 import BottomSheetSharedComponent from "@/Components/Shared/BottomSheetSharedComponent";
 import SectionHeaderSharedComponent from "@/Components/Shared/SectionHeaderSharedComponent";
 import TransactionCardSharedComponent from "@/Components/Shared/TransactionCardSharedComponent";
+import TransactionDetailSheetSharedComponent from "@/Components/Shared/TransactionDetailSheetSharedComponent";
 import ApplicationRouteCON from "@/Constants/ApplicationRouteCON";
 import ColorFactoryCON from "@/Constants/ColorFactoryCON";
 import EdgeInsetsCON from "@/Constants/EdgeInsetsCON";
 import CategoryDetailScreenAddTransactionSheetStaticComponent from "@/Features/CategoryDetailScreen/Components/static/CategoryDetailScreenAddTransactionSheetStaticComponent";
 import CategoryDetailScreenBudgetStatusStaticComponent from "@/Features/CategoryDetailScreen/Components/static/CategoryDetailScreenBudgetStatusStaticComponent";
 import CategoryDetailScreenChartSectionStaticComponent from "@/Features/CategoryDetailScreen/Components/static/CategoryDetailScreenChartSectionStaticComponent";
-import CategoryDetailScreenTransactionDetailSheetStaticComponent from "@/Features/CategoryDetailScreen/Components/static/CategoryDetailScreenTransactionDetailSheetStaticComponent";
 import CategoryDetailScreenCON from "@/Features/CategoryDetailScreen/Constants/CategoryDetailScreenCON";
 import { CategoryDetailScreenChartModeEnum } from "@/Features/CategoryDetailScreen/Models/CategoryDetailScreenModel";
 import CategoryDetailScreenService from "@/Features/CategoryDetailScreen/Services/CategoryDetailScreenService";
@@ -191,7 +191,7 @@ export default function CategoryDetailScreenController(): React.JSX.Element {
         }
       >
         {selectedTransaction ? (
-          <CategoryDetailScreenTransactionDetailSheetStaticComponent
+          <TransactionDetailSheetSharedComponent
             transaction={selectedTransaction}
             memberName={selectedTransactionMemberName}
           />
